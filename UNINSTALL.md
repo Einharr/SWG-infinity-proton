@@ -11,7 +11,7 @@ from a clean state.
 
 ## Remove everything
 
-1. Switch the Steam Deck to Desktop Mode and open Steam.
+1. Open Steam on your desktop.
 2. Find **SWG Infinity** in the library.
 3. Select **Manage > Remove non-Steam game from your library**.
 4. Completely close Steam with **Steam > Exit**.
@@ -21,6 +21,10 @@ from a clean state.
 rm -rf -- \
   "$HOME/.steam/root/steamapps/compatdata/3680833707" \
   "$HOME/.steam/root/compatibilitytools.d/SWG-Proton-1-test1" \
+  "$HOME/.local/share/Steam/steamapps/compatdata/3680833707" \
+  "$HOME/.local/share/Steam/compatibilitytools.d/SWG-Proton-1-test1" \
+  "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/compatdata/3680833707" \
+  "$HOME/.var/app/com.valvesoftware.Steam/data/Steam/compatibilitytools.d/SWG-Proton-1-test1" \
   "$HOME/.local/share/swg-infinity"
 ```
 
@@ -29,18 +33,17 @@ this repository's compatibility tool, and this repository's local data.
 
 ## Install again
 
-Run the current installer:
+Run the current installer after starting Steam once and signing in:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/Einharr/SWG-infinity-proton/main/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/hoak2/SWG-infinity-proton/main/install.sh)"
 ```
 
 Complete the official launcher setup using its default `C:\SWGInfinity`
-location, close the setup window, return to Konsole, and press Enter. Then
-switch to Gaming Mode and start **SWG Infinity**.
+location, close the setup window, return to Konsole, and press Enter. Then start **SWG Infinity** from Steam.
 
-The installer applies the confirmed `ENABLE_GAMESCOPE_WSI=0` Gaming Mode
-workaround automatically.
+On Fedora KDE Plasma Wayland, the installer configures the launcher to use
+XWayland.
 
 ## Disable only the custom Proton build
 
